@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#169 JSON Formatter Pro - Advanced</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="9" fill="#0e3a3a"/><path d="M17 12c-4 0-5 2-5 5v4c0 2-1 3-3 3 2 0 3 1 3 3v4c0 3 1 5 5 5" fill="none" stroke="#f2c14e" stroke-width="3" stroke-linecap="round"/><path d="M31 12c4 0 5 2 5 5v4c0 2 1 3 3 3-2 0-3 1-3 3v4c0 3-1 5-5 5" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/></svg>
+    <div>
+      <p class="kicker">Project #169 / Advanced</p>
+      <h1>JSON Formatter Pro</h1>
+    </div>
+  </div>
+  <div class="sample-box">
+    <label for="sampleSelect">Load sample</label>
+    <select id="sampleSelect">
+      <option value="">Choose a sample...</option>
+      <option value="user">User profile</option>
+      <option value="api">API response</option>
+      <option value="config">App config</option>
+      <option value="broken">Broken JSON (error demo)</option>
+    </select>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="panel" aria-label="JSON input">
+    <div class="row-between">
+      <label class="field-label" for="input">JSON input</label>
+      <span id="validBadge" class="badge neutral">Waiting for input</span>
+    </div>
+    <textarea id="input" rows="16" spellcheck="false" placeholder="Paste JSON here, for example {&quot;name&quot;: &quot;TOUSI&quot;, &quot;version&quot;: 1}"></textarea>
+    <p id="errorBox" class="error" role="alert" hidden></p>
+    <pre id="errorContext" class="error-context" hidden></pre>
+
+    <div class="toolbar">
+      <button id="formatBtn" type="button">Format</button>
+      <button id="minifyBtn" type="button">Minify</button>
+      <button id="validateBtn" type="button" class="ghost">Validate</button>
+      <label class="inline-label" for="indentSelect">Indent
+        <select id="indentSelect">
+          <option value="2" selected>2 spaces</option>
+          <option value="4">4 spaces</option>
+          <option value="tab">Tab</option>
+        </select>
+      </label>
+      <label class="inline-label"><input type="checkbox" id="sortKeys"> Sort keys A-Z</label>
+      <button id="clearBtn" type="button" class="ghost">Clear</button>
+    </div>
+
+    <div class="stats" id="stats" aria-label="JSON statistics"></div>
+  </section>
+
+  <section class="panel" aria-label="Formatted output">
+    <div class="row-between">
+      <span class="field-label">Output</span>
+      <div class="btn-group">
+        <button id="copyBtn" type="button" class="small">Copy</button>
+        <button id="downloadBtn" type="button" class="small">Download .json</button>
+      </div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Output view">
+      <button id="tabText" type="button" class="tab active" role="tab">Formatted text</button>
+      <button id="tabTree" type="button" class="tab" role="tab">Tree view</button>
+    </div>
+    <pre id="output" class="output"></pre>
+    <div id="treeWrap" hidden>
+      <div class="tree-tools">
+        <input id="searchInput" type="search" placeholder="Search keys or values in tree">
+        <span id="searchCount" class="hint"></span>
+        <button id="expandAll" type="button" class="small ghost">Expand all</button>
+        <button id="collapseAll" type="button" class="small ghost">Collapse all</button>
+      </div>
+      <div id="tree" class="tree"></div>
+    </div>
+
+    <div class="query-box">
+      <label class="field-label" for="pathInput">JSONPath-lite query <span class="hint">examples: $.user.name, $.items[0].price, $.items[*].id, user.address.city</span></label>
+      <div class="query-row">
+        <input id="pathInput" type="text" spellcheck="false" placeholder="$.user.name">
+        <button id="queryBtn" type="button">Run query</button>
+      </div>
+      <p id="queryMsg" class="hint" role="status"></p>
+      <pre id="queryResult" class="query-result" hidden></pre>
+    </div>
+  </section>
+
+  <aside class="panel history-panel" aria-label="History">
+    <div class="row-between">
+      <h2>History</h2>
+      <button id="clearHistory" type="button" class="small ghost">Clear history</button>
+    </div>
+    <p class="hint">Formatted documents are saved here in this browser (latest 15).</p>
+    <div id="historyList" class="history-list"></div>
+  </aside>
+</main>
+
+<p id="toast" class="toast" role="status" hidden></p>
+
+<footer class="footer">
+  <span>#169 JSON Formatter Pro - Advanced</span>
+  <span>Built by MITHAIGHAR TOUFIQ</span>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
